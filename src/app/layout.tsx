@@ -2,18 +2,21 @@ import { type Metadata } from 'next'
 
 import { Providers } from '@/app/providers'
 import { Layout } from '@/components/Layout'
+import { siteUrl } from '@/data/site'
 
 import '@/styles/tailwind.css'
-import '@/styles/prism.css'
 
 export const metadata: Metadata = {
+  metadataBase: new URL(siteUrl),
   title: {
     template: '%s - Grace Effiong',
     default:
       'Grace Effiong - Software engineer building products from frontend to infrastructure',
   },
   description:
-    'I’m Grace, a software engineer based in Nigeria with a frontend foundation, working across backend, cloud and DevOps. I’m also the co-founder of Calabar Tech Community (CTC), where we create opportunities for people in tech.',
+    'I’m Grace, a software engineer based in Nigeria working across frontend, DevOps and cloud. I’m also the co-founder of Calabar Tech Community (CTC) and a Women Techmakers Ambassador.',
+  openGraph: { type: 'website', siteName: 'Grace Effiong' },
+  twitter: { card: 'summary_large_image' },
 }
 
 export default function RootLayout({

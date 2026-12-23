@@ -5,6 +5,7 @@ import { SimpleLayout } from '@/components/SimpleLayout'
 export const metadata: Metadata = {
   title: 'Message sent',
   description: 'Thanks for contacting me.',
+  robots: { index: false },
 }
 
 export default function ThankYou() {
