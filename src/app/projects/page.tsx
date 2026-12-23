@@ -3,219 +3,7 @@ import Image from 'next/image'
 
 import { Card } from '@/components/Card'
 import { SimpleLayout } from '@/components/SimpleLayout'
-import logoAk from '@/images/logos/ak.svg'
-import logoAmiva from '@/images/logos/amiva.svg'
-import logoMust from '@/images/logos/must.png'
-import logoHangukmun from '@/images/logos/hangukmun.png'
-import logoTrust from '@/images/logos/favicon.ico'
-import logoIntercity from '@/images/logos/intercity.ico'
-import logoT40 from '@/images/logos/t40.ico'
-import logoFootprint from '@/images/logos/footprint.png'
-import logoKachiside from '@/images/logos/kachiside.ico'
-import logoLotus from '@/images/logos/Lotus.png'
-import logoVertex from '@/images/logos/Vertex.svg'
-
-const projects = [
-  {
-    name: 'Amiva',
-    description:
-      'AI personal assistant on WhatsApp. A product I’m currently building across frontend, backend and deployment.',
-    link: {
-      href: 'https://amiva.netlify.app/',
-      label: 'amiva',
-    },
-    logo: logoAmiva,
-    language: 'TypeScript & Python',
-    library: 'NextJs & FastAPI',
-  },
-  {
-    name: 'MUST Company',
-    description:
-      'Global engineering company helping enterprises ship software through AI-assisted engineering.',
-    link: {
-      href: 'https://must.company/',
-      label: 'must.company',
-    },
-    logo: logoMust,
-    language: 'TypeScript',
-    library: 'NextJs',
-  },
-  {
-    name: 'Hangukmun',
-    description:
-      'Study-abroad and employment platform for people building a global career in Korea.',
-    link: {
-      href: 'https://hangukmun.com/',
-      label: 'hangukmun.com',
-    },
-    logo: logoHangukmun,
-    language: 'TypeScript',
-    library: 'NextJs',
-  },
-  {
-    name: 'LenzByLotus',
-    description: 'Simplified Real Time Finance Tracking Tool.',
-    link: {
-      href: 'https://lenz.lotusbank.com/',
-      label: 'lenz.lotusbank.com',
-    },
-    logo: logoLotus,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'Fabrik',
-    description: 'Personal Super-Intelligence for AI Apps',
-    link: {
-      href: 'https://getfabrik.ai/',
-      label: 'getfabrik.ai',
-    },
-    logo: logoVertex,
-    language: 'TypeScript',
-    library: 'NextJs',
-  },
-  {
-    name: 'Cavalry',
-    description: 'AI Community manager website',
-    link: {
-      href: 'https://getcavalry.ai/',
-      label: 'getcavalry.ai',
-    },
-    logo: logoVertex,
-    language: 'TypeScript',
-    library: 'NextJs',
-  },
-  {
-    name: 'Feedback',
-    description: 'A QR code feedback form',
-    link: {
-      href: 'https://feedback.lotusbank.com/',
-      label: 'feedback.lotusbank.com',
-    },
-    logo: logoLotus,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'Akopesam',
-    description:
-      'Innovative and reliable financial application for public servants and private organizations.',
-    link: {
-      href: 'https://akopesamcredits.com/',
-      label: 'akopesamcredits.com',
-    },
-    logo: logoAk,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'IntercityNG',
-    description:
-      'Search and Compare Interstate Bus Tickets and Send Parcels In Nigeria.',
-
-    link: {
-      href: 'https://intercity.ng/',
-      label: 'intercity.ng',
-    },
-    logo: logoIntercity,
-    language: 'TypeScript',
-    library: 'NextJs',
-  },
-  {
-    name: 'Kachiside',
-    description:
-      'Streamline your research, surveys, evaluation, and program accountability.',
-
-    link: {
-      href: 'https://www.kachiside.org/',
-      label: 'kachiside.org',
-    },
-    logo: logoKachiside,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'TrustBanc MFB',
-    description:
-      'Website containing information about TrustBanc MicroFinance services.',
-    link: { href: 'https://trustbancmfb.com/', label: 'trustbancmfb.com' },
-    logo: logoTrust,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'TrustBanc Capital',
-    description:
-      'Secure booking platform for people traveling or sending parcels across cities in Nigeria.',
-    link: {
-      href: 'https://trustbanccapital.com/',
-      label: 'trustbanccapital.com',
-    },
-    logo: logoTrust,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'FootPrint Mentorship',
-    description:
-      'Platform designed to enhance interview skills, job readiness, confidence, and network.',
-    link: {
-      href: 'https://footprinthq.com/',
-      label: 'footprinthq.com',
-    },
-    logo: logoFootprint,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'TrustBanc Asset',
-    description: 'TrustBanc portfolio management website.',
-    link: {
-      href: 'https://trustbancasset.com/',
-      label: 'trustbancasset.com',
-    },
-    logo: logoTrust,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'T40',
-    description: 'T40 Technologies official website.',
-
-    link: {
-      href: 'https://www.myt40.com/',
-      label: 'myt40.com',
-    },
-    logo: logoT40,
-    language: 'TypeScript',
-    library: 'NextJs',
-  },
-  {
-    name: 'TrustBanc WeFinance',
-    description:
-      'Loan application website for WeFinance, a subsidiary of TrustBanc.',
-
-    link: {
-      href: 'https://wefinanceng.com/',
-      label: 'wefinanceng.com',
-    },
-    logo: logoTrust,
-    language: 'TypeScript',
-    library: 'React',
-  },
-  {
-    name: 'Intercity Operator Portal',
-    description:
-      'Portal for intercity operators to manage all bookings and parcels.',
-    link: {
-      href: 'https://operator.intercity.ng',
-      label: 'operator.intercity.ng',
-    },
-    logo: logoIntercity,
-    language: 'TypeScript',
-    library: 'React',
-  },
-]
+import { projects } from '@/data/projects'
 
 function LinkIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -245,7 +33,7 @@ export default function Projects() {
       >
         {projects.map((project) => (
           <Card as="li" key={project.name}>
-            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-zinc-800 dark:ring-0">
+            <div className="relative z-10 flex h-12 w-12 items-center justify-center rounded-full bg-white shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-white dark:ring-0">
               <Image
                 src={project.logo}
                 alt=""
@@ -254,7 +42,11 @@ export default function Projects() {
               />
             </div>
             <h2 className="mt-6 text-base font-semibold text-zinc-800 dark:text-zinc-100">
-              <Card.Link href={project.link.href} target="_blank">
+              <Card.Link
+                href={project.link.href}
+                target="_blank"
+                rel="noopener noreferrer"
+              >
                 {project.name}
               </Card.Link>
             </h2>

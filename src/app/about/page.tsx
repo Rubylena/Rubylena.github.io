@@ -5,6 +5,7 @@ import clsx from 'clsx'
 
 import { Container } from '@/components/Container'
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
+import { email, socialLinks } from '@/data/site'
 import portraitImage from '@/images/graceRuby.jpg'
 
 function SocialLink({
@@ -24,6 +25,7 @@ function SocialLink({
       <Link
         href={href}
         target="_blank"
+        rel="noopener noreferrer"
         className="group flex text-sm font-medium text-zinc-800 transition hover:text-teal-500 dark:text-zinc-200 dark:hover:text-teal-500"
       >
         <Icon className="h-6 w-6 flex-none fill-zinc-500 transition group-hover:fill-teal-500" />
@@ -47,7 +49,7 @@ function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'I’m Grace Effiong. I build interactive and user-friendly applications.',
+    'I’m Grace Effiong. I build web applications and the pipelines that ship them.',
 }
 
 export default function About() {
@@ -58,7 +60,7 @@ export default function About() {
           <div className="m-auto max-w-xs px-2.5 lg:max-w-none">
             <Image
               src={portraitImage}
-              alt=""
+              alt="Portrait of Grace Effiong"
               sizes="(min-width: 1024px) 32rem, 20rem"
               className="aspect-square rotate-3 rounded-2xl bg-zinc-100 object-cover dark:bg-zinc-800"
             />
@@ -66,72 +68,83 @@ export default function About() {
         </div>
         <div className="lg:order-first lg:col-span-2 lg:row-span-2">
           <h1 className="text-4xl font-bold tracking-tight text-zinc-800 sm:text-5xl dark:text-zinc-100">
-            I’m Grace Effiong. I build interactive and user-friendly
-            applications.
+            I’m Grace Effiong. I build web applications and the pipelines that
+            ship them.
           </h1>
           <div className="mt-6 space-y-7 text-base text-zinc-600 dark:text-zinc-400">
             <p>
-              I specialize in crafting top-tier web applications. I’m always up
-              for a challenge, whether it’s redesigning websites or pioneering
-              new platforms. Frontend is where my career began and where I’m
-              strongest, but I got curious about what happens after the code is
-              written, so these days my work also spans backend services, APIs,
-              CI/CD pipelines, deployments and cloud infrastructure.
+              Frontend is where my career began and where I’m strongest. Then I
+              got curious about what happens after the code is written, so these
+              days my work also covers backend services, APIs, CI/CD pipelines,
+              deployments and cloud infrastructure.
             </p>
             <p>
-              My journey began with a microbiology degree, but fascinating
-              detours led me to a fulfilling three-year career in public health.
-              Eventually, I smoothly transitioned into a skilled software
-              engineer with five years of practical expertise.
+              At Lotus Bank I’m a Frontend & DevOps Engineer. I built the
+              LenzByLotus platform with React and TypeScript, and I design and
+              maintain the Azure DevOps pipelines our teams use to release
+              frontend and backend services. I also mentor five engineers across
+              frontend and DevOps.
             </p>
             <p>
-              I hold a degree in Software Engineering from ALX, complemented by
-              a Masters in Public Health from the University of Calabar. My
-              continuous learning journey includes certifications in AWS (Cloud
-              Practitioner and Solutions Architect – Associate), CompTIA
-              Security+, and participation in the React learning program by
-              Andela (Meta and PluralSight).
+              My route here was not a straight one. I studied microbiology,
+              spent three years working in public health, then moved into
+              software engineering, where I now have more than five years of
+              experience.
             </p>
             <p>
-              Outside of my professional endeavors, I find joy in giving back.
-              As a Mentor, I provide valuable career advice, drawing from my
-              experiences in navigating the job market and achieving a healthy
-              work-life balance. Additionally, as a Co-founder of the Calabar
-              Tech Community, now more than 1,000 members strong. I’m deeply
-              involved in guiding aspiring tech enthusiasts, facilitating
-              workshops, webinars, and hangouts to foster a supportive tech
-              community.
+              I completed the ALX Software Engineering programme and hold a
+              Masters in Public Health from the University of Calabar. I’m an
+              AWS Certified Solutions Architect (Associate) and Cloud
+              Practitioner, and I took part in the React learning program by
+              Andela (Meta and Pluralsight).
             </p>
             <p>
-              Curious about the solutions I’ve built? Explore my projects page.
+              Outside work, I give back. I co-founded Calabar Tech Community,
+              now more than 1,000 members strong, where we run workshops,
+              webinars, hangouts and a yearly conference. I also mentor junior
+              developers and speak at events. You can read more on my{' '}
+              <Link
+                href="/community"
+                className="font-medium text-teal-600 hover:text-teal-500 dark:text-teal-400"
+              >
+                community page
+              </Link>
+              , or see what I’ve built on my{' '}
+              <Link
+                href="/projects"
+                className="font-medium text-teal-600 hover:text-teal-500 dark:text-teal-400"
+              >
+                projects page
+              </Link>
+              .
             </p>
           </div>
         </div>
         <div className="lg:pl-20">
           <ul role="list">
-            <SocialLink href="https://twitter.com/Grace_ffiong" icon={XIcon}>
+            <SocialLink href={socialLinks.x} icon={XIcon}>
               Follow on X
             </SocialLink>
             <SocialLink
-              href="https://github.com/Rubylena"
+              href={socialLinks.github}
               icon={GitHubIcon}
               className="mt-4"
             >
               Follow on GitHub
             </SocialLink>
             <SocialLink
-              href="https://www.linkedin.com/in/grace-effiong/"
+              href={socialLinks.linkedin}
               icon={LinkedInIcon}
               className="mt-4"
             >
               Follow on LinkedIn
             </SocialLink>
             <SocialLink
-              href="mailto:graceffiong@gmail.com"
+              href={`mailto:${email}`}
               icon={MailIcon}
               className="mt-8 border-t border-zinc-100 pt-8 dark:border-zinc-700/40"
             >
-              graceffiong@gmail.com
+              {email}
             </SocialLink>
           </ul>
         </div>

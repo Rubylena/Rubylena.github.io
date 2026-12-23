@@ -1,47 +1,18 @@
-'use client'
-
-import Image, { type ImageProps } from 'next/image'
+import Image from 'next/image'
 import Link from 'next/link'
 import clsx from 'clsx'
 
 import { Button } from '@/components/Button'
+import { ContactForm } from '@/components/ContactForm'
 import { Container } from '@/components/Container'
 import { GitHubIcon, LinkedInIcon, XIcon } from '@/components/SocialIcons'
-import logoLotus from '@/images/logos/Lotus.png'
-import logoTrust from '@/images/logos/favicon.ico'
-// import logoT40 from '@/images/logos/t40.ico'
-import logoVertex from '@/images/logos/Vertex.svg'
 import image1 from '@/images/photos/Image-1.jpg'
 import image2 from '@/images/photos/Image-2.jpg'
 import image3 from '@/images/photos/Image-3.jpg'
 import image4 from '@/images/photos/Image-4.jpg'
 import image5 from '@/images/photos/Image-5.jpg'
-import emailjs from '@emailjs/browser'
-import { FormEvent, useState } from 'react'
-import { useRouter } from 'next/navigation'
-
-function MailIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
-  return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      strokeWidth="1.5"
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      aria-hidden="true"
-      {...props}
-    >
-      <path
-        d="M2.75 7.75a3 3 0 0 1 3-3h12.5a3 3 0 0 1 3 3v8.5a3 3 0 0 1-3 3H5.75a3 3 0 0 1-3-3v-8.5Z"
-        className="fill-zinc-100 stroke-zinc-400 dark:fill-zinc-100/10 dark:stroke-zinc-500"
-      />
-      <path
-        d="m4 6 6.024 5.479a2.915 2.915 0 0 0 3.952 0L20 6"
-        className="stroke-zinc-400 dark:stroke-zinc-500"
-      />
-    </svg>
-  )
-}
+import { resume, skills, type Role as RoleData } from '@/data/resume'
+import { cvUrl, socialLinks } from '@/data/site'
 
 function BriefcaseIcon(props: React.ComponentPropsWithoutRef<'svg'>) {
   return (
@@ -109,99 +80,18 @@ function SocialLink({
   icon: React.ComponentType<{ className?: string }>
 }) {
   return (
-    <Link className="group -m-1 p-1" {...props} target="_blank">
+    <Link
+      className="group -m-1 p-1"
+      {...props}
+      target="_blank"
+      rel="noopener noreferrer"
+    >
       <Icon className="h-6 w-6 fill-zinc-500 transition group-hover:fill-zinc-600 dark:fill-zinc-400 dark:group-hover:fill-zinc-300" />
     </Link>
   )
 }
 
-function Contact() {
-  const [contactMe, setContactMe] = useState({
-    user_name: '',
-    user_email: '',
-    message: '',
-  })
-  const [isLoading, setIsLoading] = useState(false)
-  const router = useRouter()
-
-  const sendForm = async (e: FormEvent) => {
-    e.preventDefault()
-    setIsLoading(true)
-    try {
-      await emailjs.send('service_6a99t22', 'contact_form', contactMe, {
-        publicKey: 'dAirB3vUzJJ_W6lRi',
-      })
-      router.push('/thank-you')
-    } catch (error) {
-      console.error(error)
-    } finally {
-      setIsLoading(false)
-    }
-  }
-
-  return (
-    <form
-      onSubmit={sendForm}
-      className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40"
-    >
-      <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
-        <MailIcon className="h-6 w-6 flex-none" />
-        <span className="ml-3">Contact me</span>
-      </h2>
-      <p className="mt-2 text-sm text-zinc-600 dark:text-zinc-400">
-        Send a message to make any enquiries.
-      </p>
-      <div className="mt-6 flex flex-col gap-5">
-        <input
-          placeholder="Name"
-          aria-label="Name"
-          name="user_name"
-          value={contactMe?.user_name}
-          onChange={(e) =>
-            setContactMe({ ...contactMe, user_name: e.target.value })
-          }
-          required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(--spacing(2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 focus:outline-hidden sm:text-sm dark:border-zinc-700 dark:bg-zinc-700/15 dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/10"
-        />
-        <input
-          type="email"
-          placeholder="Email address"
-          aria-label="Email address"
-          name="user_email"
-          value={contactMe?.user_email}
-          onChange={(e) =>
-            setContactMe({ ...contactMe, user_email: e.target.value })
-          }
-          required
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(--spacing(2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 focus:outline-hidden sm:text-sm dark:border-zinc-700 dark:bg-zinc-700/15 dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/10"
-        />
-        <textarea
-          name="message"
-          value={contactMe?.message}
-          onChange={(e) =>
-            setContactMe({ ...contactMe, message: e.target.value })
-          }
-          placeholder="Type your message here"
-          className="min-w-0 flex-auto appearance-none rounded-md border border-zinc-900/10 bg-white px-3 py-[calc(--spacing(2)-1px)] shadow-md shadow-zinc-800/5 placeholder:text-zinc-400 focus:border-teal-500 focus:ring-4 focus:ring-teal-500/10 focus:outline-hidden sm:text-sm dark:border-zinc-700 dark:bg-zinc-700/15 dark:text-zinc-200 dark:placeholder:text-zinc-500 dark:focus:border-teal-400 dark:focus:ring-teal-400/10"
-          required
-        />
-        <Button type="submit" className="md:w-1/4" disabled={isLoading}>
-          {isLoading ? 'Loading...' : 'Send'}
-        </Button>
-      </div>
-    </form>
-  )
-}
-
-interface Role {
-  company: string
-  title: string
-  logo: ImageProps['src']
-  start: string | { label: string; dateTime: string }
-  end: string | { label: string; dateTime: string }
-}
-
-function Role({ role }: { role: Role }) {
+function Role({ role }: { role: RoleData }) {
   let startLabel =
     typeof role.start === 'string' ? role.start : role.start.label
   let startDate =
@@ -213,7 +103,12 @@ function Role({ role }: { role: Role }) {
   return (
     <li className="flex gap-4">
       <div className="relative mt-1 flex h-10 w-10 flex-none items-center justify-center rounded-full shadow-md ring-1 shadow-zinc-800/5 ring-zinc-900/5 dark:border dark:border-zinc-700/50 dark:bg-white dark:ring-0">
-        <Image src={role.logo} alt="" className="h-7 w-7" unoptimized />
+        <Image
+          src={role.logo}
+          alt=""
+          className="h-7 w-7 object-contain"
+          unoptimized
+        />
       </div>
       <dl className="flex flex-auto flex-wrap gap-x-2">
         <dt className="sr-only">Company</dt>
@@ -230,7 +125,7 @@ function Role({ role }: { role: Role }) {
           aria-label={`${startLabel} until ${endLabel}`}
         >
           <time dateTime={startDate}>{startLabel}</time>{' '}
-          <span aria-hidden="true">—</span>{' '}
+          <span aria-hidden="true">–</span>{' '}
           <time dateTime={endDate}>{endLabel}</time>
         </dd>
       </dl>
@@ -239,40 +134,6 @@ function Role({ role }: { role: Role }) {
 }
 
 function Resume() {
-  let resume: Array<Role> = [
-    {
-      company: 'Lotus bank',
-      title: 'Frontend Software Developer',
-      logo: logoLotus,
-      start: 'Aug 2024',
-      end: {
-        label: 'Present',
-        dateTime: new Date().getFullYear().toString(),
-      },
-    },
-    {
-      company: 'TrustBanc',
-      title: 'Software Developer',
-      logo: logoTrust,
-      start: 'Jan 2023',
-      end: 'July 2024',
-    },
-    {
-      company: 'Vertex',
-      title: 'Frontend Developer',
-      logo: logoVertex,
-      start: 'Aug 2021',
-      end: 'Dec 2022',
-    },
-    // {
-    //   company: 'T40',
-    //   title: 'Frontend Engineer',
-    //   logo: logoT40,
-    //   start: 'Nov 2019',
-    //   end: 'Nov 2021',
-    // },
-  ]
-
   return (
     <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -285,8 +146,9 @@ function Resume() {
         ))}
       </ol>
       <Button
-        href="https://flowcv.com/resume/in85qwlwwg"
+        href={cvUrl}
         target="_blank"
+        rel="noopener noreferrer"
         variant="secondary"
         className="group mt-6 w-full"
       >
@@ -297,29 +159,7 @@ function Resume() {
   )
 }
 
-interface SkillArea {
-  area: string
-  tools: string
-}
-
 function Skills() {
-  let skills: Array<SkillArea> = [
-    {
-      area: 'Frontend',
-      tools:
-        'React, Next.js, TypeScript, Tailwind CSS, Material UI, Redux, TanStack Query',
-    },
-    {
-      area: 'Backend',
-      tools: 'Node.js, .NET / C#, REST APIs, authentication, API integration',
-    },
-    {
-      area: 'Cloud & DevOps',
-      tools:
-        'AWS, Azure DevOps, CI/CD pipelines, IIS deployments, application security',
-    },
-  ]
-
   return (
     <div className="rounded-2xl border border-zinc-100 p-6 dark:border-zinc-700/40">
       <h2 className="flex text-sm font-semibold text-zinc-900 dark:text-zinc-100">
@@ -378,25 +218,32 @@ export default function Home() {
             Software engineer building products from frontend to infrastructure.
           </h1>
           <p className="mt-6 max-w-2xl text-base text-zinc-600 dark:text-zinc-400">
-            I’m Grace, a software engineer based in Nigeria. My foundation is
-            frontend, and these days I work across backend, cloud and DevOps. I
-            enjoy building useful products and understanding how systems work
-            end-to-end. I’m also the co-founder of Calabar Tech Community (CTC),
-            where we create opportunities for people in tech.
+            I’m Grace, a software engineer based in Nigeria. I started in
+            frontend, and today I work as a Frontend & DevOps Engineer at Lotus
+            Bank, building web applications and the CI/CD pipelines that ship
+            them. I’m also the co-founder of Calabar Tech Community (CTC), a
+            Women Techmakers Ambassador, and I{' '}
+            <Link
+              href="/community"
+              className="font-medium text-teal-600 hover:text-teal-500 dark:text-teal-400"
+            >
+              speak and organise events
+            </Link>{' '}
+            for people in tech.
           </p>
           <div className="mt-6 flex gap-6">
             <SocialLink
-              href="https://twitter.com/Grace_ffiong"
+              href={socialLinks.x}
               aria-label="Follow on X"
               icon={XIcon}
             />
             <SocialLink
-              href="https://github.com/Rubylena"
+              href={socialLinks.github}
               aria-label="Follow on GitHub"
               icon={GitHubIcon}
             />
             <SocialLink
-              href="https://www.linkedin.com/in/grace-effiong/"
+              href={socialLinks.linkedin}
               aria-label="Follow on LinkedIn"
               icon={LinkedInIcon}
             />
@@ -408,7 +255,7 @@ export default function Home() {
         <div className="space-y-10 lg:pl-16 xl:pl-24">
           <Skills />
           <Resume />
-          <Contact />
+          <ContactForm />
         </div>
       </Container>
     </>
